@@ -1,0 +1,80 @@
+[gd_scene load_steps=11 format=3 uid="uid://c1vvq8u1224qe"]
+
+[ext_resource type="Texture2D" uid="uid://d3n1053i5phd4" path="res://assets/pingu.png" id="1_8j1eb"]
+[ext_resource type="Script" uid="uid://bnnlgblwtbv2i" path="res://scripts/pingu.gd" id="1_vse8w"]
+[ext_resource type="Texture2D" uid="uid://dt11rrjvco8xc" path="res://assets/vfx_effect_diamond.png" id="3_01r2j"]
+[ext_resource type="Texture2D" uid="uid://dtuyvr71oavox" path="res://assets/cage.png" id="4_t1eqk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_01r2j"]
+atlas = ExtResource("1_8j1eb")
+region = Rect2(1000, 0, 1000, 1000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1eqk"]
+atlas = ExtResource("1_8j1eb")
+region = Rect2(2000, 0, 1000, 1000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0wpom"]
+atlas = ExtResource("1_8j1eb")
+region = Rect2(0, 0, 1000, 1000)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0wpom"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_01r2j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t1eqk")
+}],
+"loop": true,
+"name": &"crying",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0wpom")
+}],
+"loop": false,
+"name": &"happy",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fjxsq"]
+radius = 12.1455
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t1eqk"]
+size = Vector2(757, 657)
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+script = ExtResource("1_vse8w")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_0wpom")
+animation = &"crying"
+autoplay = "crying"
+
+[node name="bodyShape" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(0, 66)
+scale = Vector2(24.54569, 17.436115)
+shape = SubResource("CircleShape2D_fjxsq")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+visible = false
+
+[node name="cagebody" type="CollisionShape2D" parent="StaticBody2D"]
+visible = false
+position = Vector2(-1.5, -48.5)
+shape = SubResource("RectangleShape2D_t1eqk")
+
+[node name="cageSprite" type="Sprite2D" parent="."]
+visible = false
+z_index = 4
+position = Vector2(85, -27.499985)
+scale = Vector2(5.1875, 19.84375)
+texture = ExtResource("3_01r2j")
+
+[node name="Cage" type="Sprite2D" parent="."]
+position = Vector2(-49.000023, -261)
+scale = Vector2(3.0105486, 3.0274262)
+texture = ExtResource("4_t1eqk")
