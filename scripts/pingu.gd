@@ -6,7 +6,7 @@ const JUMP_VELOCITY = -400.0
 @onready var animatedSprite = $AnimatedSprite2D
 @onready var cageSprite = $cageSprite
 @onready var cageBody = $StaticBody2D/cagebody
-
+@onready var cage = $Cage
 var free = false
 func free_penguin():
 	if free:
@@ -15,7 +15,11 @@ func free_penguin():
 	cageBody.disabled = true
 	cageSprite.hide()
 	animatedSprite.animation = "happy"
+func play_idle():
+	animatedSprite.play("happy")
 	
+func hide_cage():
+	cage.hide()
 func _ready() -> void:
 	#animatedSprite.animation = "happy"
 	#print(animatedSprite.animation)

@@ -3,10 +3,12 @@ extends Node2D
 @onready var masked = $enemy
 @onready var penguin = $pingu
 @onready var ap = $enemy/AudioStreamPlayer2D
-
+@onready var anim = $AnimationPlayer
 var abducted = false
 var level_object_total = 3
+#func _ready() -> void:
 func _process(delta: float) -> void:
+	#anim.play("job")
 	#print("count" + str())
 	if abducted: return
 	if level_object_total <= GameState.total_memory_objects and  GameState.memory_objects_count == level_object_total:

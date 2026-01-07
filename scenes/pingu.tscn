@@ -50,7 +50,7 @@ script = ExtResource("1_vse8w")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_0wpom")
-animation = &"crying"
+animation = &"happy"
 autoplay = "crying"
 
 [node name="bodyShape" type="CollisionShape2D" parent="."]

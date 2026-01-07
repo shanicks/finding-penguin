@@ -1,4 +1,4 @@
-[gd_scene load_steps=64 format=3 uid="uid://5d7bv0muiurq"]
+[gd_scene load_steps=73 format=3 uid="uid://5d7bv0muiurq"]
 
 [ext_resource type="Script" uid="uid://bwkbc8vm6ii22" path="res://scripts/enemy.gd" id="1_0tnpc"]
 [ext_resource type="PackedScene" uid="uid://drpwfs3dcrick" path="res://scenes/player.tscn" id="1_uwrxv"]
@@ -7,7 +7,6 @@
 [ext_resource type="Texture2D" uid="uid://chf3tpv3lmxls" path="res://assets/tilemap.png" id="4_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://c1vvq8u1224qe" path="res://scenes/pingu.tscn" id="5_iywne"]
 [ext_resource type="PackedScene" uid="uid://d4cwkat3ocaa1" path="res://scenes/memory_object.tscn" id="6_p57ef"]
-[ext_resource type="Texture2D" uid="uid://cafdtwp5xec5p" path="res://icon.svg" id="7_u5sy4"]
 [ext_resource type="Texture2D" uid="uid://c6iya6w2vq72a" path="res://assets/enemy_walk.png" id="8_gee14"]
 [ext_resource type="AudioStream" uid="uid://dihx7tv642qcu" path="res://assets/beach-02-404144.mp3" id="8_ir15t"]
 [ext_resource type="Texture2D" uid="uid://c7o76n3stb4r0" path="res://assets/anklet.png" id="9_ir15t"]
@@ -17,11 +16,17 @@
 [ext_resource type="Texture2D" uid="uid://orc8fliyj0qn" path="res://assets/iss.png" id="11_dinhu"]
 [ext_resource type="Texture2D" uid="uid://bygvgjhccojyr" path="res://assets/gazing.png" id="11_rysoc"]
 [ext_resource type="AudioStream" uid="uid://j71i3r22efwh" path="res://assets/065396_hug-1mp3-81187.mp3" id="12_37s47"]
-[ext_resource type="Texture2D" uid="uid://dw40rtx58gm0t" path="res://assets/hug.png" id="12_264po"]
+[ext_resource type="Texture2D" uid="uid://basid2jbcbp5p" path="res://assets/hug.jpg" id="13_37s47"]
 [ext_resource type="AudioStream" uid="uid://c8goqnw2v5fv" path="res://assets/Sakura-Girl-Stars-chosic.com_.mp3" id="13_kvuet"]
 [ext_resource type="AudioStream" uid="uid://dkve6dwiyjghh" path="res://assets/Uff Teri Adaa [-rSOvmWRG4Y]-[AudioTrimmer.com].mp3" id="14_bt5mj"]
 [ext_resource type="Texture2D" uid="uid://ddorrasq6p5us" path="res://assets/kartikcallingkartik.jpg" id="15_e1j6l"]
+[ext_resource type="Texture2D" uid="uid://cvl23r8iio6x" path="res://assets/tekri.jpg" id="16_bt5mj"]
 [ext_resource type="AudioStream" uid="uid://bf7ysjptvp2oo" path="res://assets/evil-smile-268133.mp3" id="16_ssvqc"]
+[ext_resource type="Texture2D" uid="uid://cjvk1and3kmwi" path="res://assets/bindi.jpg" id="17_pl11u"]
+[ext_resource type="Texture2D" uid="uid://bkxqugdtl56go" path="res://assets/long_drive.jpg" id="18_e1j6l"]
+[ext_resource type="Texture2D" uid="uid://5rp78uwt8r0r" path="res://assets/shadow.jpg" id="18_pl11u"]
+[ext_resource type="FontFile" uid="uid://bgrrixd53do4f" path="res://assets/PixelOperator8.ttf" id="26_bhx41"]
+[ext_resource type="AudioStream" uid="uid://biqjvwy6dgrk" path="res://assets/keyboard-typing-sound-effect-335503.mp3" id="27_qnb83"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_uwrxv"]
 
@@ -484,6 +489,62 @@ _data = {
 &"cutscene": SubResource("Animation_dinhu")
 }
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_37s47"]
+
+[sub_resource type="Animation" id="Animation_qnb83"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../instructions:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_bhx41"]
+resource_name = "job"
+length = 2.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../instructions:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.0333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../typing")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.06666667, 2.0333333),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [],
+"method": &"stop"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sww3w"]
+_data = {
+&"RESET": SubResource("Animation_qnb83"),
+&"job": SubResource("Animation_bhx41")
+}
+
 [node name="Game" type="Node2D"]
 position = Vector2(1, 0)
 script = ExtResource("1_0tnpc")
@@ -546,6 +607,7 @@ item = NodePath("Sprite2D")
 audio = ExtResource("8_ir15t")
 
 [node name="Sprite2D" type="Sprite2D" parent="anklet_obj"]
+visible = false
 position = Vector2(-15.9839945, -20.993235)
 scale = Vector2(0.07048868, 0.067255974)
 texture = ExtResource("9_ir15t")
@@ -558,6 +620,7 @@ item = NodePath("Sprite2d")
 audio = ExtResource("8_ir15t")
 
 [node name="Sprite2d" type="Sprite2D" parent="sunset"]
+visible = false
 position = Vector2(-19.71, -21.49)
 scale = Vector2(0.21, 0.21)
 texture = ExtResource("10_ca42v")
@@ -566,81 +629,87 @@ texture = ExtResource("10_ca42v")
 position = Vector2(471, 484)
 animation_name = "green_gem"
 full_text = "us star gazing lying down at beach night"
-item = NodePath("Gazing")
+item = NodePath("Sprite2D")
 audio = ExtResource("8_ir15t")
 
-[node name="Gazing" type="Sprite2D" parent="gazing"]
+[node name="Sprite2D" type="Sprite2D" parent="gazing"]
+visible = false
 position = Vector2(-1.639, -21.855)
 scale = Vector2(0.1896944, 0.1896944)
 texture = ExtResource("11_rysoc")
 
-[node name="hug" parent="." node_paths=PackedStringArray("item") instance=ExtResource("6_p57ef")]
+[node name="hug" parent="." instance=ExtResource("6_p57ef")]
 position = Vector2(679, 488)
 animation_name = "green_gem"
 full_text = "our first tight hug in the dorm"
-item = NodePath("Hug")
 audio = ExtResource("12_37s47")
 
-[node name="Hug" type="Sprite2D" parent="hug"]
-position = Vector2(26, -24.817501)
-scale = Vector2(0.16, 0.14876321)
-texture = ExtResource("12_264po")
+[node name="Sprite2D" type="Sprite2D" parent="hug"]
+visible = false
+position = Vector2(0, -22)
+scale = Vector2(0.0369098, 0.0369098)
+texture = ExtResource("13_37s47")
 
 [node name="kartik" parent="." node_paths=PackedStringArray("item") instance=ExtResource("6_p57ef")]
-position = Vector2(809, 488)
+position = Vector2(910, 488)
 animation_name = "green_gem"
-full_text = "our first vadapav together!!"
-item = NodePath("Kartikcallingkartik")
+full_text = "our first movie date in my Bed"
+item = NodePath("Sprite2D")
 audio = ExtResource("14_bt5mj")
 
-[node name="Kartikcallingkartik" type="Sprite2D" parent="kartik"]
+[node name="Sprite2D" type="Sprite2D" parent="kartik"]
+visible = false
 position = Vector2(-15.024414, -24.966614)
 scale = Vector2(0.033859458, 0.03385946)
 texture = ExtResource("15_e1j6l")
 
-[node name="memory node5" parent="." node_paths=PackedStringArray("item") instance=ExtResource("6_p57ef")]
-position = Vector2(887, 486)
+[node name="tekri" parent="." node_paths=PackedStringArray("item") instance=ExtResource("6_p57ef")]
+position = Vector2(1117, 486)
 animation_name = "green_gem"
-full_text = "our first vadapav together!!"
+full_text = "our pashan tekri date!!"
 item = NodePath("Sprite2D")
 
-[node name="Sprite2D" type="Sprite2D" parent="memory node5"]
+[node name="Sprite2D" type="Sprite2D" parent="tekri"]
 visible = false
-scale = Vector2(0.1202887, 0.1202887)
-texture = ExtResource("7_u5sy4")
+position = Vector2(0, -30)
+scale = Vector2(0.05108211, 0.05108211)
+texture = ExtResource("16_bt5mj")
 
-[node name="memory node7" parent="." node_paths=PackedStringArray("item") instance=ExtResource("6_p57ef")]
+[node name="prettiest" parent="." node_paths=PackedStringArray("item") instance=ExtResource("6_p57ef")]
 position = Vector2(1778, 486)
 animation_name = "green_gem"
 full_text = "our first vadapav together!!"
 item = NodePath("Sprite2D")
 
-[node name="Sprite2D" type="Sprite2D" parent="memory node7"]
+[node name="Sprite2D" type="Sprite2D" parent="prettiest"]
 visible = false
-scale = Vector2(0.1202887, 0.1202887)
-texture = ExtResource("7_u5sy4")
+position = Vector2(-16, -29.999992)
+scale = Vector2(0.05176797, 0.05176797)
+texture = ExtResource("17_pl11u")
 
-[node name="memory node8" parent="." node_paths=PackedStringArray("item") instance=ExtResource("6_p57ef")]
-position = Vector2(1758, 474)
+[node name="beach" parent="." node_paths=PackedStringArray("item") instance=ExtResource("6_p57ef")]
+position = Vector2(1542, 484)
 animation_name = "green_gem"
-full_text = "our first vadapav together!!"
+full_text = "us at the beach"
 item = NodePath("Sprite2D")
 
-[node name="Sprite2D" type="Sprite2D" parent="memory node8"]
+[node name="Sprite2D" type="Sprite2D" parent="beach"]
 visible = false
-scale = Vector2(0.1202887, 0.1202887)
-texture = ExtResource("7_u5sy4")
+position = Vector2(0, -15.999999)
+scale = Vector2(0.039694797, 0.039694797)
+texture = ExtResource("18_pl11u")
 
-[node name="memory node9" parent="." node_paths=PackedStringArray("item") instance=ExtResource("6_p57ef")]
-position = Vector2(1737, 484)
+[node name="long_drive" parent="." node_paths=PackedStringArray("item") instance=ExtResource("6_p57ef")]
+position = Vector2(1436, 484)
 animation_name = "green_gem"
-full_text = "our first vadapav together!!"
+full_text = "our goa long drive!!"
 item = NodePath("Sprite2D")
 
-[node name="Sprite2D" type="Sprite2D" parent="memory node9"]
+[node name="Sprite2D" type="Sprite2D" parent="long_drive"]
 visible = false
-scale = Vector2(0.1202887, 0.1202887)
-texture = ExtResource("7_u5sy4")
+position = Vector2(0, -26.000004)
+scale = Vector2(0.044759918, 0.044759918)
+texture = ExtResource("18_e1j6l")
 
 [node name="killzone" type="Area2D" parent="."]
 script = ExtResource("1_0tnpc")
@@ -675,5 +744,38 @@ script = ExtResource("10_vtaks")
 stream = ExtResource("13_kvuet")
 volume_db = -10.0
 autoplay = true
+
+[node name="backwall" type="StaticBody2D" parent="."]
+position = Vector2(7, 504)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="backwall"]
+shape = SubResource("WorldBoundaryShape2D_37s47")
+
+[node name="anim" type="AnimationPlayer" parent="."]
+root_node = NodePath("../enemy/AnimationPlayer")
+libraries = {
+&"": SubResource("AnimationLibrary_sww3w")
+}
+
+[node name="instructions" type="Label" parent="."]
+offset_left = 104.0
+offset_top = 399.0
+offset_right = 576.0
+offset_bottom = 448.0
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 1
+theme_override_constants/shadow_outline_size = 4
+theme_override_fonts/font = ExtResource("26_bhx41")
+text = "Pingu is abducted my a Evil Man. 
+Your job is to find pingu >>>"
+clip_text = true
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="typing" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(-1, 0)
+stream = ExtResource("27_qnb83")
 
 [connection signal="body_entered" from="killzone" to="." method="_on_killzone_body_entered"]

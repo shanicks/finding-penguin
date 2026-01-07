@@ -7,6 +7,13 @@ extends Node2D
 @onready var enemy = $enemy
 @onready var cake = $StrawberryCake
 @onready var iss = $iss
+@onready var audio = $happybirthdaymusic
+@onready var bg_music = $bg_music
+@onready var pingu = $pingu
+@onready var ap2 = $AP2
+@onready var confetti = $confetti
+@onready var confetti2 = $confetti2
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	#ap.play("camera")
@@ -15,6 +22,10 @@ func _ready() -> void:
 	ap.play("fade_out")
 	player.frozen = true
 	iss.hide()
+	confetti.hide()
+	confetti2.hide()
+	cake.hide()
+	
 	#ap.play("bomb projectile")
 
 
@@ -39,7 +50,8 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 		timer.stop()
 		enemy.hide()
 		guy.show()
-		player.frozen = false # Replace with function body.
+		player.frozen = false
+		cake.show() # Replace with function body.
 
 
 func _on_zone_body_entered(body: Node2D) -> void:
@@ -52,5 +64,16 @@ func _on_zone_body_entered(body: Node2D) -> void:
 		iss.show()
 		iss.play()
 		#print(body.name)
-		ap.play("text1")
+		ap2.play("happybirthdaytext")
 		ap.play("text")
+		
+		audio.play()
+		bg_music.stop()
+		pingu.play_idle()
+		pingu.hide_cage()
+		confetti.show()
+		confetti.play()
+		confetti2.show()
+		confetti2.play()
+		
+		

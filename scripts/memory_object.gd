@@ -17,7 +17,8 @@ var is_typing := false
 const display_time = 5
 
 func _ready() -> void:
-	item.hide()
+	if item:
+		item.hide()
 	label.hide()
 	label.text = ""
 	timer.wait_time = typing_speed
@@ -37,7 +38,8 @@ func _on_body_entered(body: Node2D) -> void:
 		if not revealed:
 			revealed = true
 			coin.hide()
-			item.show()
+			if item:
+				item.show()
 			GameState.memory_objects_count+=1
 			print("collected: ", GameState.memory_objects_count)
 		
